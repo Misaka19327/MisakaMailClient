@@ -10,15 +10,23 @@ import (
 )
 
 var (
-	inboxLimit  int
-	inboxUnread bool
-	inboxFolder string
+	inboxLimit       int
+	inboxUnread      bool
+	inboxFolder      string
+	inboxSearch      string
+	inboxSearchScope string
+	inboxContact     string
+	inboxContactMode string
+	inboxPage        int
 )
 
 var inboxCmd = &cobra.Command{
 	Use:   "inbox",
 	Short: "List messages in the inbox",
 	RunE: func(cmd *cobra.Command, args []string) error {
+		if err := validateSearchOptions(); err != nil {
+			return err
+		}
 		acc, err := resolveAccount()
 		if err != nil {
 			return err
@@ -36,7 +44,15 @@ var inboxCmd = &cobra.Command{
 		if err != nil {
 			return err
 		}
-		envs, err := conn.List(folder, inboxLimit, inboxUnread)
+		envs, err := conn.List(folder, imapclient.SearchOptions{
+			Keyword:      inboxSearch,
+			KeywordScope: inboxSearchScope,
+			Contact:      inboxContact,
+			ContactMode:  inboxContactMode,
+			UnreadOnly:   inboxUnread,
+			Page:         inboxPage,
+			PageSize:     inboxLimit,
+		})
 		if err != nil {
 			return err
 		}
@@ -76,11 +92,32 @@ var inboxCmd = &cobra.Command{
 	},
 }
 
+// validateSearchOptions checks the enumerated --search-scope/--contact-mode
+// values so a typo fails fast instead of silently falling back to the default.
+func validateSearchOptions() error {
+	switch inboxSearchScope {
+	case "subject", "body", "all":
+	default:
+		return fmt.Errorf("invalid --search-scope %q (want subject, body, or all)", inboxSearchScope)
+	}
+	switch inboxContactMode {
+	case "to", "from", "any":
+	default:
+		return fmt.Errorf("invalid --contact-mode %q (want to, from, or any)", inboxContactMode)
+	}
+	return nil
+}
+
 func init() {
 	rootCmd.AddCommand(inboxCmd)
-	inboxCmd.Flags().IntVar(&inboxLimit, "limit", 20, "maximum number of messages to list (0 = all)")
+	inboxCmd.Flags().IntVar(&inboxLimit, "limit", 20, "number of messages per page (0 = all)")
+	inboxCmd.Flags().IntVar(&inboxPage, "page", 1, "page number to list (1-based)")
 	inboxCmd.Flags().BoolVar(&inboxUnread, "unread", false, "only show unread messages")
 	inboxCmd.Flags().StringVar(&inboxFolder, "folder", "", "mailbox to list (default INBOX; \"sent\" resolves to the Sent folder, or pass any folder name)")
+	inboxCmd.Flags().StringVar(&inboxSearch, "search", "", "keyword to search; contains/substring match (like SQL %keyword%)")
+	inboxCmd.Flags().StringVar(&inboxSearchScope, "search-scope", "all", "where --search matches: subject, body, or all (subject+body)")
+	inboxCmd.Flags().StringVar(&inboxContact, "contact", "", "contact (email address or name) to search")
+	inboxCmd.Flags().StringVar(&inboxContactMode, "contact-mode", "any", "which address fields --contact matches: to (recipients+CC), from (sender), or any")
 }
 
 // folderLabel returns a human-readable label for the resolved folder. INBOX

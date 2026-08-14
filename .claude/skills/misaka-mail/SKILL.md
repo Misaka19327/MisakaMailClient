@@ -98,12 +98,20 @@ Providers: `qq`, `aliyun-qiye`, `aliyun-qiye-hk`.
 # List inbox (newest first). <seq> is the sequence number used by read/reply.
 misaka-mail inbox --limit 20 --json
 misaka-mail inbox --unread          # only unread
+misaka-mail inbox --page 2 --limit 20   # pagination (page 1 = newest)
 
 # Read a message; --save-attachments writes attachments to a directory.
 misaka-mail read 5 --json
 misaka-mail read 5 --save-attachments ./downloads
 # Print the raw HTML body to stdout (text mode). --json already has html_body.
 misaka-mail read 5 --html
+
+# Keyword search (substring/contains, like SQL %kw%); scope: subject|body|all.
+misaka-mail inbox --search "报告" --search-scope all --json
+# Contact search; mode: to (recipients+CC)|from (sender)|any (all involved).
+misaka-mail inbox --contact "alice@example.com" --contact-mode from --json
+# Combine keyword + contact + pagination (all ANDed).
+misaka-mail inbox --search "账单" --contact "bob@example.com" --page 1 --limit 10 --json
 
 # Any folder, not just INBOX. "sent" auto-resolves to the real Sent folder
 # (locale-specific name, e.g. 已发送); display names and raw names also work.
@@ -115,6 +123,18 @@ misaka-mail reply 5 --folder sent --body "..."
 `--folder` (default `INBOX`) is supported on `inbox`, `read`, and `reply`.
 Sequence numbers are per-folder: read/reply with the same `--folder` you
 listed with, immediately after listing.
+
+Search and pagination (optional, combinable — ANDed together):
+
+Keyword search: --search <kw> is a substring/contains match (like SQL %keyword%);
+--search-scope chooses subject | body | all (subject+body, default).
+
+Contact search: --contact <email-or-name> matches a contact in the address
+fields chosen by --contact-mode: to (recipients+CC) | from (sender) | any
+(From/To/Cc, default).
+
+Pagination: --limit is the page size (0 = all) and --page is the 1-based page
+number, newest first. --unread is applied server-side and paginated too. On servers that reject IMAP string search keys (e.g. 阿里企业邮箱/aliyun), keyword and contact search fall back to downloading message metadata and filtering locally, which can be slow on large mailboxes.
 
 Inbox JSON: `{"account": "...", "folder": "...", "messages": [{seq, uid,
 subject, from, from_name, date, seen, has_attachments}, ...]}`.

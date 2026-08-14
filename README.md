@@ -76,10 +76,18 @@ current account for one command).
 
 ```bash
 misaka-mail inbox --limit 20            # list inbox, newest first
+misaka-mail inbox --page 2 --limit 20   # second page (pagination)
 misaka-mail inbox --unread --json       # only unread, JSON output
 misaka-mail read 5 --json               # read message <seq>
 misaka-mail read 5 --save-attachments ./downloads
 misaka-mail read 5 --html               # print the raw HTML body instead of text
+
+# Keyword search (contains/substring, like SQL %kw%). Scope: subject|body|all.
+misaka-mail inbox --search "报告" --search-scope all --json
+# Contact search. Mode: to (recipients+CC)|from (sender)|any (all involved).
+misaka-mail inbox --contact "alice@example.com" --contact-mode from --json
+# Combine keyword + contact + pagination.
+misaka-mail inbox --search "账单" --contact "bob@example.com" --page 1 --limit 10 --json
 
 misaka-mail inbox --folder sent --limit 20   # list the Sent folder
 misaka-mail read 5 --folder sent --json      # read a sent message
@@ -91,6 +99,14 @@ e.g. 已发送); you can also pass any folder by display name (`已发送`) or r
 name. Sequence numbers are per-folder, so read with the same `--folder` you
 listed with. `--html` prints the raw `html_body` to stdout (text mode only);
 `--json` already includes both `text_body` and `html_body`.
+
+The inbox command also supports server-side keyword and contact search. Both
+are substring/contains matches (like SQL %keyword%) and are ANDed together when
+combined: --search <kw> with --search-scope subject|body|all (subject+body by
+default), and --contact <email-or-name> with --contact-mode to|from|any
+(recipients+CC, sender, or any of From/To/Cc). Pagination: --limit is the page
+size (0 = all) and --page is the 1-based page number, newest first; --unread is
+applied server-side and paginated too. On servers that reject IMAP string search keys (e.g. 阿里企业邮箱/aliyun), keyword and contact search fall back to downloading message metadata and filtering locally, which can be slow on large mailboxes.
 
 ### Sending mail
 
