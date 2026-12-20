@@ -1,4 +1,4 @@
-module MisakaMailClient
+module github.com/Misaka19327/MisakaMailClient
 
 go 1.26
 

@@ -5,9 +5,9 @@ import (
 	"fmt"
 	"strings"
 
-	"MisakaMailClient/internal/output"
-	"MisakaMailClient/internal/skill"
-	"MisakaMailClient/internal/updater"
+	"github.com/Misaka19327/MisakaMailClient/internal/output"
+	"github.com/Misaka19327/MisakaMailClient/internal/skill"
+	"github.com/Misaka19327/MisakaMailClient/internal/updater"
 
 	"github.com/spf13/cobra"
 )

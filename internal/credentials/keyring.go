@@ -9,6 +9,8 @@ package credentials
 
 import (
 	"fmt"
+	"os"
+	"path/filepath"
 	"runtime"
 
 	"github.com/99designs/keyring"
@@ -16,8 +18,39 @@ import (
 
 const serviceName = "misaka-mail"
 
+// EnvKeyringPassword enables the encrypted file keyring backend for headless
+// or containerized environments without an OS-native keyring daemon.
+const EnvKeyringPassword = "MISAKA_MAIL_KEYRING_PASSWORD"
+
+// EnvKeyringDir optionally overrides the directory used by the encrypted file
+// keyring backend (defaults to <UserConfigDir>/misaka-mail/keyring).
+const EnvKeyringDir = "MISAKA_MAIL_KEYRING_DIR"
+
 func open() (keyring.Keyring, error) {
 	cfg := keyring.Config{ServiceName: serviceName}
+	if pass := os.Getenv(EnvKeyringPassword); pass != "" {
+		dir := os.Getenv(EnvKeyringDir)
+		if dir == "" {
+			base, err := os.UserConfigDir()
+			if err != nil {
+				return nil, fmt.Errorf("resolve config dir for file keyring: %w", err)
+			}
+			dir = filepath.Join(base, serviceName, "keyring")
+		}
+		if err := os.MkdirAll(dir, 0o700); err != nil {
+			return nil, fmt.Errorf("create file keyring dir: %w", err)
+		}
+		cfg.AllowedBackends = []keyring.BackendType{keyring.FileBackend}
+		cfg.FileDir = dir
+		cfg.FilePasswordFunc = func(_ string) (string, error) {
+			return pass, nil
+		}
+		kr, err := keyring.Open(cfg)
+		if err != nil {
+			return nil, fmt.Errorf("open file credential store: %w", err)
+		}
+		return kr, nil
+	}
 	// Pin the backend to the OS-native store.
 	switch runtime.GOOS {
 	case "windows":

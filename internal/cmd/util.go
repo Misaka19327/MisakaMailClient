@@ -5,7 +5,7 @@ import (
 	"os"
 	"strings"
 
-	"MisakaMailClient/internal/config"
+	"github.com/Misaka19327/MisakaMailClient/internal/config"
 )
 
 // loadConfig reads the configuration with a wrapped error.

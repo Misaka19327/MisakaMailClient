@@ -12,7 +12,7 @@ import (
 	"encoding/base64"
 	"fmt"
 
-	"MisakaMailClient/internal/credentials"
+	"github.com/Misaka19327/MisakaMailClient/internal/credentials"
 
 	"golang.org/x/crypto/scrypt"
 )

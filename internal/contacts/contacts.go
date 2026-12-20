@@ -8,8 +8,8 @@ import (
 	"strconv"
 	"strings"
 
-	"MisakaMailClient/internal/imapclient"
-	"MisakaMailClient/internal/vcard"
+	"github.com/Misaka19327/MisakaMailClient/internal/imapclient"
+	"github.com/Misaka19327/MisakaMailClient/internal/vcard"
 )
 
 // Contact is a deduplicated contact.

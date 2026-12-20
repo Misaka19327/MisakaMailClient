@@ -14,7 +14,7 @@ import (
 	"net/smtp"
 	"strconv"
 
-	"MisakaMailClient/internal/provider"
+	"github.com/Misaka19327/MisakaMailClient/internal/provider"
 )
 
 // plainAuth implements SASL PLAIN without the standard library's "is the

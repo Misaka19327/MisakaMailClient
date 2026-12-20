@@ -4,11 +4,11 @@ import (
 	"fmt"
 	"strings"
 
-	"MisakaMailClient/internal/config"
-	"MisakaMailClient/internal/credentials"
-	"MisakaMailClient/internal/imapclient"
-	"MisakaMailClient/internal/output"
-	"MisakaMailClient/internal/provider"
+	"github.com/Misaka19327/MisakaMailClient/internal/config"
+	"github.com/Misaka19327/MisakaMailClient/internal/credentials"
+	"github.com/Misaka19327/MisakaMailClient/internal/imapclient"
+	"github.com/Misaka19327/MisakaMailClient/internal/output"
+	"github.com/Misaka19327/MisakaMailClient/internal/provider"
 
 	"github.com/spf13/cobra"
 )

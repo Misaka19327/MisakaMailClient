@@ -13,8 +13,8 @@ import (
 	"strconv"
 	"strings"
 
-	"MisakaMailClient/internal/message"
-	"MisakaMailClient/internal/provider"
+	"github.com/Misaka19327/MisakaMailClient/internal/message"
+	"github.com/Misaka19327/MisakaMailClient/internal/provider"
 
 	"github.com/emersion/go-imap"
 	"github.com/emersion/go-imap/client"

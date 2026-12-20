@@ -8,11 +8,11 @@ import (
 	"strconv"
 	"strings"
 
-	"MisakaMailClient/internal/config"
-	"MisakaMailClient/internal/credentials"
-	"MisakaMailClient/internal/crypto"
-	"MisakaMailClient/internal/logging"
-	"MisakaMailClient/internal/output"
+	"github.com/Misaka19327/MisakaMailClient/internal/config"
+	"github.com/Misaka19327/MisakaMailClient/internal/credentials"
+	"github.com/Misaka19327/MisakaMailClient/internal/crypto"
+	"github.com/Misaka19327/MisakaMailClient/internal/logging"
+	"github.com/Misaka19327/MisakaMailClient/internal/output"
 
 	"github.com/spf13/cobra"
 	"golang.org/x/term"

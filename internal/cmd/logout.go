@@ -3,8 +3,8 @@ package cmd
 import (
 	"fmt"
 
-	"MisakaMailClient/internal/credentials"
-	"MisakaMailClient/internal/output"
+	"github.com/Misaka19327/MisakaMailClient/internal/credentials"
+	"github.com/Misaka19327/MisakaMailClient/internal/output"
 
 	"github.com/spf13/cobra"
 )

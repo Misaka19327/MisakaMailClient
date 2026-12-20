@@ -10,7 +10,7 @@ import (
 	"os"
 	"path/filepath"
 
-	"MisakaMailClient/internal/provider"
+	"github.com/Misaka19327/MisakaMailClient/internal/provider"
 )
 
 // Account is a configured mail account (without its password).

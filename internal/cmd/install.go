@@ -5,8 +5,8 @@ import (
 	"os"
 	"path/filepath"
 
-	"MisakaMailClient/internal/output"
-	"MisakaMailClient/internal/syspath"
+	"github.com/Misaka19327/MisakaMailClient/internal/output"
+	"github.com/Misaka19327/MisakaMailClient/internal/syspath"
 
 	"github.com/spf13/cobra"
 )

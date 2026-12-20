@@ -4,11 +4,11 @@ import (
 	"fmt"
 	"time"
 
-	"MisakaMailClient/internal/config"
-	"MisakaMailClient/internal/contacts"
-	"MisakaMailClient/internal/crypto"
-	"MisakaMailClient/internal/logging"
-	"MisakaMailClient/internal/output"
+	"github.com/Misaka19327/MisakaMailClient/internal/config"
+	"github.com/Misaka19327/MisakaMailClient/internal/contacts"
+	"github.com/Misaka19327/MisakaMailClient/internal/crypto"
+	"github.com/Misaka19327/MisakaMailClient/internal/logging"
+	"github.com/Misaka19327/MisakaMailClient/internal/output"
 
 	"github.com/spf13/cobra"
 )

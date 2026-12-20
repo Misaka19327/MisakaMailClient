@@ -9,8 +9,8 @@ import (
 	"strings"
 	"time"
 
-	"MisakaMailClient/internal/config"
-	"MisakaMailClient/internal/crypto"
+	"github.com/Misaka19327/MisakaMailClient/internal/config"
+	"github.com/Misaka19327/MisakaMailClient/internal/crypto"
 )
 
 // Cache is the encrypted, per-account stored contact list.

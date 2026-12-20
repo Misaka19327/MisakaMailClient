@@ -1,7 +1,7 @@
 package cmd
 
 import (
-	"MisakaMailClient/internal/message"
+	"github.com/Misaka19327/MisakaMailClient/internal/message"
 
 	"github.com/spf13/cobra"
 )
